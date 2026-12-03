@@ -1,0 +1,344 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Bloom by Tifani - Toko Bunga Online</title>
+<style>
+:root{
+  --bg:#fff6f7; --surface:#ffffff; --text:#2b1d22; --muted:#8a6f78; --line:#f2dfe3;
+  --primary:#e0507a; --primary-d:#c63d66; --soft:#fde4eb; --leaf:#4f9d69; --err-bg:#fdecec; --err:#b42318;
+  --shadow:0 18px 44px rgba(224,80,122,.14);
+  color-scheme:light;
+  box-sizing:border-box; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){
+    --bg:#1a1216; --surface:#251a20; --text:#f7e9ee; --muted:#b99aa5; --line:#3a2830;
+    --primary:#ff7aa2; --primary-d:#ff95b5; --soft:#3a2230; --leaf:#7bd196; --err-bg:#3a1a1a; --err:#ffb4ab;
+    --shadow:0 18px 44px rgba(0,0,0,.5); color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#1a1216; --surface:#251a20; --text:#f7e9ee; --muted:#b99aa5; --line:#3a2830;
+  --primary:#ff7aa2; --primary-d:#ff95b5; --soft:#3a2230; --leaf:#7bd196; --err-bg:#3a1a1a; --err:#ffb4ab;
+  --shadow:0 18px 44px rgba(0,0,0,.5); color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:"Poppins",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.5}
+.hidden{display:none!important}
+
+/* Login */
+.login-page{min-height:100%;display:grid;place-items:center;padding:24px;
+  background:radial-gradient(800px 420px at 0% -10%,rgba(224,80,122,.22),transparent 60%),
+             radial-gradient(700px 420px at 100% 110%,rgba(79,157,105,.2),transparent 60%),var(--bg)}
+.login-card{width:100%;max-width:400px;background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:34px 28px;box-shadow:var(--shadow);text-align:center}
+.logo{font-size:3rem;line-height:1}
+.brand{font-weight:700;font-size:1.25rem;letter-spacing:-.01em}
+.brand i{font-style:normal;color:var(--primary)}
+.eyebrow{margin:18px 0 6px;font-size:.7rem;letter-spacing:.16em;font-weight:700;color:var(--leaf)}
+h1{margin:0 0 4px;font-size:1.6rem;letter-spacing:-.02em}
+.muted{color:var(--muted);margin:0 0 16px;font-size:.9rem}
+form{text-align:left}
+form label{display:block;margin:14px 0 6px;font-size:.82rem;font-weight:600}
+input{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:14px;font:inherit;background:var(--bg);color:var(--text);transition:border-color .15s,box-shadow .15s}
+input::placeholder{color:var(--muted)}
+input:focus{outline:none;border-color:var(--primary);box-shadow:0 0 0 4px rgba(224,80,122,.2)}
+.btn{border:0;border-radius:14px;padding:12px 18px;font:inherit;font-weight:600;cursor:pointer;transition:transform .1s,background .15s}
+.btn.primary{background:var(--primary);color:#fff}
+.btn.primary:hover{background:var(--primary-d)}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text)}
+.btn:active{transform:scale(.97)}
+.btn.full{width:100%;margin-top:20px}
+.alert{margin-top:14px;padding:10px 12px;border-radius:12px;font-size:.85rem}
+.alert.error{background:var(--err-bg);color:var(--err)}
+.hint{margin-top:18px;padding-top:16px;border-top:1px dashed var(--line);font-size:.78rem;color:var(--muted);text-align:center}
+.hint code{background:var(--bg);padding:2px 6px;border-radius:6px;color:var(--text)}
+
+/* App */
+.topbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;align-items:center;gap:12px;padding:12px 20px;background:var(--surface);border-bottom:1px solid var(--line)}
+.topbar .brand{white-space:nowrap}
+.spacer{flex:1}
+.cart-btn{position:relative}
+.badge{position:absolute;top:-6px;right:-6px;min-width:20px;height:20px;border-radius:10px;background:var(--primary);color:#fff;font-size:.72rem;display:grid;place-items:center;padding:0 5px}
+.wrap{max-width:1000px;margin:0 auto;padding:22px 20px 60px}
+.hero{background:linear-gradient(135deg,var(--soft),var(--surface));border:1px solid var(--line);border-radius:22px;padding:22px;display:flex;align-items:center;gap:16px;margin-bottom:18px}
+.hero .big{font-size:2.8rem}
+.hero h2{margin:0;font-size:1.25rem}
+.hero p{margin:2px 0 0;color:var(--muted);font-size:.88rem}
+.search{position:relative;margin-bottom:14px}
+.search input{padding-left:42px}
+.search span{position:absolute;left:14px;top:50%;transform:translateY(-50%);opacity:.6}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:12px}
+.chip{flex:none;border:1px solid var(--line);background:var(--surface);color:var(--text);padding:7px 14px;border-radius:999px;font:inherit;font-size:.85rem;cursor:pointer}
+.chip.on{background:var(--primary);border-color:var(--primary);color:#fff}
+.count{color:var(--muted);font-size:.82rem;margin:0 0 12px}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;transition:transform .15s,box-shadow .15s}
+.card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.pic{height:120px;display:grid;place-items:center;font-size:3.6rem;background:var(--soft)}
+.info{padding:14px;display:flex;flex-direction:column;gap:4px;flex:1}
+.cat{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--leaf);font-weight:700}
+.name{font-weight:600}
+.desc{font-size:.8rem;color:var(--muted);flex:1}
+.row{display:flex;align-items:center;justify-content:space-between;margin-top:8px}
+.price{font-weight:700;color:var(--primary)}
+.add{border:0;background:var(--primary);color:#fff;border-radius:10px;padding:7px 12px;font:inherit;font-size:.8rem;font-weight:600;cursor:pointer}
+.add:hover{background:var(--primary-d)}
+.empty{text-align:center;color:var(--muted);padding:40px 0}
+
+/* Keranjang */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:10;display:flex;justify-content:flex-end}
+.drawer{width:100%;max-width:380px;height:100%;background:var(--surface);padding:20px;padding-top:calc(20px + env(safe-area-inset-top,0px));padding-bottom:calc(20px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column}
+.drawer h3{margin:0 0 12px;display:flex;justify-content:space-between;align-items:center}
+.items{flex:1;overflow-y:auto}
+.item{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.item .e{font-size:1.8rem}
+.item .t{flex:1;font-size:.88rem}
+.item .t small{color:var(--muted);display:block}
+.qty{display:flex;align-items:center;gap:6px}
+.qty button{width:26px;height:26px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--text);cursor:pointer}
+.total{display:flex;justify-content:space-between;font-weight:700;margin:14px 0 0}
+.toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--text);color:var(--bg);padding:10px 18px;border-radius:999px;font-size:.85rem;z-index:20}
+select{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:14px;font:inherit;background:var(--bg);color:var(--text)}
+.roles{justify-content:center;margin:0 0 4px}
+.stats{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:18px}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px}
+.stat b{display:block;font-size:1.6rem;color:var(--primary)}
+.stat span{color:var(--muted);font-size:.8rem}
+.bar{display:flex;gap:10px;align-items:center;margin-bottom:12px}
+.bar .search{margin:0;flex:1}
+.tablewrap{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:16px}
+table{width:100%;border-collapse:collapse;font-size:.88rem;min-width:560px}
+th{text-align:left;padding:12px 14px;color:var(--muted);font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;border-bottom:1px solid var(--line)}
+td{padding:12px 14px;border-bottom:1px solid var(--line)}
+tr:last-child td{border-bottom:0}
+.pill{padding:3px 10px;border-radius:999px;font-size:.74rem;font-weight:600}
+.pill.ok{background:rgba(79,157,105,.18);color:var(--leaf)}
+.pill.off{background:var(--soft);color:var(--muted)}
+.acts{white-space:nowrap;text-align:right}
+.mini{border:1px solid var(--line);background:var(--bg);color:var(--text);border-radius:8px;padding:5px 10px;font:inherit;font-size:.78rem;cursor:pointer;margin-left:6px}
+.mini.del{color:var(--err)}
+.overlay.center{justify-content:center;align-items:center;padding:16px}
+.modal{width:100%;max-width:420px;background:var(--surface);border-radius:20px;padding:22px;max-height:100%;overflow-y:auto}
+.modal h3{margin:0 0 4px}
+.btns{display:flex;gap:10px;margin-top:20px}
+.btns .btn{flex:1}
+</style>
+</head>
+<body>
+<div id="loginView" class="login-page">
+  <div class="login-card">
+    <div class="logo">🌸</div>
+    <div class="brand">Bloom <i>by Tifani</i></div>
+    <p class="eyebrow">TOKO BUNGA ONLINE</p>
+    <h1>Selamat datang</h1><p class="muted">Masuk untuk memilih bunga favoritmu.</p>
+    <div class="chips roles" id="roleTabs"><button class="chip on" type="button" data-r="cust">Pelanggan</button><button class="chip" type="button" data-r="admin">Admin</button></div>
+    <form id="loginForm">
+      <label>Username</label><input id="username" autocomplete="username" required placeholder="Masukkan username">
+      <label>Password</label><input id="password" type="password" autocomplete="current-password" required placeholder="Masukkan password">
+      <button class="btn primary full" type="submit">Masuk ke toko</button>
+      <div id="loginError" class="alert error hidden"></div>
+    </form>
+    <div class="hint" id="hint">Demo: <code>Tifani</code> / <code>bunga123</code></div>
+  </div>
+</div>
+
+<div id="appView" class="hidden">
+  <div class="topbar">
+    <div class="brand">🌸 Bloom <i>by Tifani</i></div>
+    <div class="spacer"></div>
+    <button class="btn ghost cart-btn" id="cartBtn" type="button">🛒<span class="badge hidden" id="badge">0</span></button>
+    <button class="btn ghost" id="logoutBtn" type="button">Keluar</button>
+  </div>
+  <div class="wrap">
+    <div class="hero">
+      <div class="big">💐</div>
+      <div><h2 id="hello">Halo!</h2><p>Segar setiap hari, dirangkai dengan sepenuh hati. Gratis kartu ucapan untuk setiap pesanan.</p></div>
+    </div>
+    <div class="search"><span>🔍</span><input id="q" placeholder="Cari bunga, buket, atau hampers..."></div>
+    <div class="chips" id="chips"></div>
+    <p class="count" id="count"></p>
+    <div class="grid" id="grid"></div>
+    <div class="empty hidden" id="empty">🥀 Bunga yang kamu cari belum ada. Coba kata kunci lain ya.</div>
+  </div>
+</div>
+
+<div id="adminView" class="hidden">
+  <div class="topbar">
+    <div class="brand">🌸 Bloom <i>Admin</i></div>
+    <div class="spacer"></div>
+    <button class="btn ghost" id="adminLogout" type="button">Keluar</button>
+  </div>
+  <div class="wrap">
+    <div class="stats" id="stats"></div>
+    <div class="chips" id="adminTabs"><button class="chip on" data-t="penjual">Penjual</button><button class="chip" data-t="petugas">Petugas Toko</button></div>
+    <div class="bar"><div class="search"><span>🔍</span><input id="aq" placeholder="Cari nama atau keterangan..."></div><button class="btn primary" id="addBtn" type="button">+ Tambah</button></div>
+    <div class="tablewrap"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
+    <div class="empty hidden" id="aempty">Belum ada data yang cocok.</div>
+  </div>
+</div>
+
+<div class="overlay center hidden" id="modal">
+  <div class="modal">
+    <h3 id="mTitle"></h3>
+    <form id="mForm">
+      <label>Nama lengkap</label><input id="mNama" required placeholder="Nama">
+      <label>No. telepon</label><input id="mTelp" required placeholder="08xx-xxxx-xxxx">
+      <label id="mKetL"></label><input id="mKet" required>
+      <label>Status</label><select id="mStatus"><option>Aktif</option><option>Nonaktif</option></select>
+      <div class="btns"><button class="btn ghost" id="mCancel" type="button">Batal</button><button class="btn primary" type="submit">Simpan</button></div>
+    </form>
+  </div>
+</div>
+
+<div class="overlay hidden" id="overlay">
+  <div class="drawer">
+    <h3>Keranjang <button class="btn ghost" id="closeCart" type="button">✕</button></h3>
+    <div class="items" id="items"></div>
+    <div class="total"><span>Total</span><span id="total">Rp0</span></div>
+    <button class="btn primary full" id="checkout" type="button">Pesan sekarang</button>
+  </div>
+</div>
+<div class="toast hidden" id="toast"></div>
+
+<script>
+const P=[
+ {id:1,e:"🌹",n:"Mawar Merah Klasik",c:"Tangkai",p:15000,d:"Tangkai mawar merah segar, simbol cinta."},
+ {id:2,e:"🌻",n:"Bunga Matahari",c:"Tangkai",p:12000,d:"Cerah dan penuh semangat untuk hari-harimu."},
+ {id:3,e:"🌷",n:"Tulip Pastel",c:"Tangkai",p:18000,d:"Tulip warna lembut, cocok untuk hadiah manis."},
+ {id:4,e:"💐",n:"Buket Romantis",c:"Buket",p:185000,d:"Mawar, baby breath, dan daun eucalyptus."},
+ {id:5,e:"💐",n:"Buket Wisuda",c:"Buket",p:150000,d:"Rangkaian ceria untuk momen kelulusan."},
+ {id:6,e:"🌸",n:"Buket Sakura Pink",c:"Buket",p:210000,d:"Nuansa pink lembut dengan sentuhan premium."},
+ {id:7,e:"🪴",n:"Anggrek Bulan Putih",c:"Tanaman",p:135000,d:"Anggrek elegan dalam pot keramik."},
+ {id:8,e:"🌵",n:"Kaktus Mini Set",c:"Tanaman",p:45000,d:"Tiga kaktus mungil, mudah dirawat."},
+ {id:9,e:"🪻",n:"Lavender Pot",c:"Tanaman",p:65000,d:"Wangi menenangkan untuk meja kerja."},
+ {id:10,e:"🎁",n:"Hampers Bunga & Cokelat",c:"Hampers",p:250000,d:"Buket kecil, cokelat, dan kartu ucapan."},
+ {id:11,e:"🌼",n:"Hampers Daisy Ceria",c:"Hampers",p:175000,d:"Daisy segar dengan teh dan cookies."},
+ {id:12,e:"🌺",n:"Standing Flower Congrats",c:"Papan Bunga",p:450000,d:"Papan bunga ucapan selamat, ukuran besar."}
+];
+const cats=["Semua","Tangkai","Buket","Tanaman","Hampers","Papan Bunga"];
+let cat="Semua",cart={};
+const $=id=>document.getElementById(id);
+const rp=n=>"Rp"+n.toLocaleString("id-ID");
+
+function toast(t){const el=$("toast");el.textContent=t;el.classList.remove("hidden");clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.add("hidden"),1600)}
+
+function render(){
+  const q=$("q").value.trim().toLowerCase();
+  const list=P.filter(x=>(cat==="Semua"||x.c===cat)&&(x.n+" "+x.c+" "+x.d).toLowerCase().includes(q));
+  $("grid").innerHTML=list.map(x=>`<div class="card"><div class="pic">${x.e}</div><div class="info"><span class="cat">${x.c}</span><span class="name">${x.n}</span><span class="desc">${x.d}</span><div class="row"><span class="price">${rp(x.p)}</span><button class="add" data-id="${x.id}">+ Keranjang</button></div></div></div>`).join("");
+  $("count").textContent=list.length+" produk ditemukan";
+  $("empty").classList.toggle("hidden",list.length>0);
+  $("chips").innerHTML=cats.map(c=>`<button class="chip ${c===cat?"on":""}" data-c="${c}">${c}</button>`).join("");
+}
+function renderCart(){
+  const ids=Object.keys(cart),n=ids.reduce((s,i)=>s+cart[i],0);
+  $("badge").textContent=n;$("badge").classList.toggle("hidden",n===0);
+  $("items").innerHTML=ids.length?ids.map(i=>{const x=P.find(p=>p.id==i);return `<div class="item"><span class="e">${x.e}</span><div class="t">${x.n}<small>${rp(x.p)}</small></div><div class="qty"><button data-m="${i}">−</button><b>${cart[i]}</b><button data-p="${i}">+</button></div></div>`}).join(""):`<p class="empty">Keranjang masih kosong 🌱</p>`;
+  $("total").textContent=rp(ids.reduce((s,i)=>s+cart[i]*P.find(p=>p.id==i).p,0));
+}
+
+$("loginForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const u=$("username").value.trim(),pw=$("password").value;
+  if(role==="admin"&&u.toLowerCase()==="admin"&&pw==="admin123"){
+    $("loginError").classList.add("hidden");$("loginView").classList.add("hidden");$("adminView").classList.remove("hidden");renderAdmin();return;
+  }
+  if(role==="cust"&&u.toLowerCase()==="tifani"&&pw==="bunga123"){
+    $("loginError").classList.add("hidden");
+    $("loginView").classList.add("hidden");$("appView").classList.remove("hidden");
+    $("hello").textContent="Halo, Tifani! 👋";render();renderCart();
+  }else{
+    $("loginError").textContent="Username atau password salah.";$("loginError").classList.remove("hidden");
+  }
+});
+$("logoutBtn").onclick=()=>{$("appView").classList.add("hidden");$("loginView").classList.remove("hidden");$("loginForm").reset();cart={};renderCart()};
+$("q").addEventListener("input",render);
+$("chips").addEventListener("click",e=>{const c=e.target.dataset.c;if(c){cat=c;render()}});
+$("grid").addEventListener("click",e=>{const id=e.target.dataset.id;if(id){cart[id]=(cart[id]||0)+1;renderCart();toast("Ditambahkan ke keranjang 🌷")}});
+$("cartBtn").onclick=()=>$("overlay").classList.remove("hidden");
+$("closeCart").onclick=()=>$("overlay").classList.add("hidden");
+$("overlay").addEventListener("click",e=>{if(e.target.id==="overlay")$("overlay").classList.add("hidden")});
+$("items").addEventListener("click",e=>{
+  const p=e.target.dataset.p,m=e.target.dataset.m;
+  if(p)cart[p]++;
+  if(m){cart[m]--;if(cart[m]<=0)delete cart[m]}
+  renderCart();
+});
+$("checkout").onclick=()=>{
+  if(!Object.keys(cart).length){toast("Keranjang masih kosong");return}
+  cart={};renderCart();$("overlay").classList.add("hidden");toast("Pesanan diterima, terima kasih! 💐");
+};
+
+// ===== Login role =====
+let role="cust";
+$("roleTabs").addEventListener("click",e=>{
+  const r=e.target.dataset.r;if(!r)return;
+  role=r;
+  document.querySelectorAll("#roleTabs .chip").forEach(c=>c.classList.toggle("on",c.dataset.r===r));
+  $("hint").innerHTML=r==="admin"?"Demo admin: <code>admin</code> / <code>admin123</code>":"Demo: <code>Tifani</code> / <code>bunga123</code>";
+  $("loginError").classList.add("hidden");
+});
+
+// ===== Panel admin: penjual & petugas toko =====
+const D={
+  penjual:[
+    {id:1,n:"Rina Lestari",t:"0812-1111-2201",k:"Buket & Hampers",s:"Aktif"},
+    {id:2,n:"Budi Santoso",t:"0813-2222-3302",k:"Bunga Tangkai",s:"Aktif"},
+    {id:3,n:"Siti Aminah",t:"0857-3333-4403",k:"Tanaman Pot",s:"Nonaktif"}
+  ],
+  petugas:[
+    {id:4,n:"Dewi Anggraini",t:"0821-4444-5504",k:"Kasir - Shift Pagi",s:"Aktif"},
+    {id:5,n:"Andi Pratama",t:"0822-5555-6605",k:"Perangkai - Shift Siang",s:"Aktif"},
+    {id:6,n:"Maya Putri",t:"0878-6666-7706",k:"Kurir - Shift Siang",s:"Aktif"}
+  ]
+};
+const L={penjual:{ket:"Produk utama",title:"Penjual"},petugas:{ket:"Jabatan / shift",title:"Petugas Toko"}};
+let tab="penjual",editId=null,nid=100;
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+function renderAdmin(){
+  const q=$("aq").value.trim().toLowerCase();
+  const list=D[tab].filter(x=>(x.n+" "+x.k+" "+x.t).toLowerCase().includes(q));
+  const aktif=D.penjual.concat(D.petugas).filter(x=>x.s==="Aktif").length;
+  $("stats").innerHTML=`<div class="stat"><b>${D.penjual.length}</b><span>Total penjual</span></div><div class="stat"><b>${D.petugas.length}</b><span>Total petugas toko</span></div><div class="stat"><b>${aktif}</b><span>Akun aktif</span></div>`;
+  $("thead").innerHTML=`<tr><th>Nama</th><th>Telepon</th><th>${L[tab].ket}</th><th>Status</th><th></th></tr>`;
+  $("tbody").innerHTML=list.map(x=>`<tr><td><b>${esc(x.n)}</b></td><td>${esc(x.t)}</td><td>${esc(x.k)}</td><td><span class="pill ${x.s==="Aktif"?"ok":"off"}">${x.s}</span></td><td class="acts"><button class="mini" data-e="${x.id}">Ubah</button><button class="mini del" data-d="${x.id}">Hapus</button></td></tr>`).join("");
+  $("aempty").classList.toggle("hidden",list.length>0);
+}
+function openModal(x){
+  editId=x?x.id:null;
+  $("mTitle").textContent=(x?"Ubah ":"Tambah ")+L[tab].title;
+  $("mKetL").textContent=L[tab].ket;
+  $("mNama").value=x?x.n:"";$("mTelp").value=x?x.t:"";$("mKet").value=x?x.k:"";$("mStatus").value=x?x.s:"Aktif";
+  $("modal").classList.remove("hidden");
+}
+function closeModal(){$("modal").classList.add("hidden")}
+
+$("adminTabs").addEventListener("click",e=>{
+  const t=e.target.dataset.t;if(!t)return;
+  tab=t;$("aq").value="";
+  document.querySelectorAll("#adminTabs .chip").forEach(c=>c.classList.toggle("on",c.dataset.t===t));
+  renderAdmin();
+});
+$("aq").addEventListener("input",renderAdmin);
+$("addBtn").onclick=()=>openModal(null);
+$("mCancel").onclick=closeModal;
+$("modal").addEventListener("click",e=>{if(e.target.id==="modal")closeModal()});
+$("tbody").addEventListener("click",e=>{
+  const ed=e.target.dataset.e,dl=e.target.dataset.d;
+  if(ed)openModal(D[tab].find(x=>x.id==ed));
+  if(dl){D[tab]=D[tab].filter(x=>x.id!=dl);renderAdmin();toast("Data dihapus")}
+});
+$("mForm").addEventListener("submit",e=>{
+  e.preventDefault();
+  const v={n:$("mNama").value.trim(),t:$("mTelp").value.trim(),k:$("mKet").value.trim(),s:$("mStatus").value};
+  if(editId){Object.assign(D[tab].find(x=>x.id==editId),v)}else{D[tab].push({id:++nid,...v})}
+  closeModal();renderAdmin();toast(editId?"Data diperbarui ✅":"Data ditambahkan ✅");
+});
+$("adminLogout").onclick=()=>{$("adminView").classList.add("hidden");$("loginView").classList.remove("hidden");$("loginForm").reset()};
+</script>
+</body>
+</html>
